@@ -1,151 +1,108 @@
-# ◈ Startup Intel OS
+# ◈ Startup Intel OS v2.0 — 100% Free
 
-> AI-powered startup intelligence and outreach system for Data Analysts targeting early-stage remote roles.
-> Built with Streamlit + Groq (Llama 3.3 70B) — **100% free to run.**
-
-
-![Python](https://img.shields.io/badge/Python-3.10+-blue?style=flat-square)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.32+-red?style=flat-square)
-![Groq](https://img.shields.io/badge/Groq-Free_Tier-00d4aa?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+Powered by **Groq** (free tier) + **Llama 3.3 70B**.
+No credit card. No cost. No limits that matter.
 
 ---
 
-## What It Does
+## Why Groq?
 
-Most job seekers apply to job postings. This tool helps you find startups **before they post jobs** — identify the right founder, understand their data bottleneck, and reach out with a specific value proposition.
+| Provider     | Cost        | Speed   | Model Quality |
+|--------------|-------------|---------|---------------|
+| Groq (free)  | $0.00       | ★★★★★  | Llama 3.3 70B |
+| Anthropic    | ~$0.10–0.25 | ★★★★☆  | Claude Sonnet |
+| OpenAI       | ~$0.15–0.30 | ★★★☆☆  | GPT-4o        |
 
-It covers 8 phases of a complete outreach strategy:
-
-| Phase | What Happens |
-|-------|-------------|
-| 1 | Discovers early-stage startups matching your niche and filters |
-| 2 | Detects hidden hiring signals and data bottlenecks |
-| 3 | Profiles each founder's psychology and communication style |
-| 4 | Generates micro-value proposals specific to each startup |
-| 5 | Writes 3 outreach message versions per startup |
-| 6 | Builds a 12-week compounding pipeline strategy |
-| 7 | Competitive differentiation — why most fail, how to stand out |
-| 8 | Ethical guardrails — sustainable outreach only |
+Groq's free tier: **14,400 requests/day**, **6,000 tokens/min**.
+More than enough for daily use.
 
 ---
 
-## <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/05674642-500a-47cf-b88b-ba9c41901a45" />
+## Setup (3 steps, 2 minutes)
 
+### Step 1 — Get free Groq API key
+1. Go to **https://console.groq.com**
+2. Sign up (email only, no credit card)
+3. Click "API Keys" → "Create API Key"
+4. Copy the key (starts with `gsk_...`)
 
-### Startup Discovery
-Finds 6 high-signal startups per scan with hiring probability, founder profiling, and where you plug in.
-
-### Outreach Generator
-3 message versions per startup — Direct, Problem-Solution, and Insight Hook — with send-time recommendations.
-
-### 12-Week Strategy
-Week-by-week plan covering research targets, outreach counts, portfolio tasks, OSS contributions, and LinkedIn/X post ideas.
-
-### Outreach Tracker
-Built-in CRM to log every contact, follow-up date, response, and outcome.
-
----
-
-## Tech Stack
-
-- **Frontend:** Streamlit
-- **AI Model:** Llama 3.3 70B via Groq API (free tier)
-- **Data:** pandas, JSON
-- **Persistence:** Local file-based auto-save (no database needed)
-- **Cost:** $0.00
-
----
-
-## Setup
-
-### 1. Get a free Groq API key
-Go to [console.groq.com](https://console.groq.com) → sign up (email only, no credit card) → create an API key
-
-### 2. Clone the repo
-```bash
-git clone https://github.com/yourusername/startup-intel-os.git
-cd startup-intel-os
-```
-
-### 3. Install dependencies
+### Step 2 — Install dependencies
 ```bash
 pip install streamlit groq pandas
 ```
 
-### 4. Run
+### Step 3 — Run
 ```bash
+# Option A: Enter key in the sidebar UI (simplest)
+streamlit run app.py
+
+# Option B: Set as environment variable
+export GROQ_API_KEY="gsk_your_key_here"
 streamlit run app.py
 ```
 
-App opens at `http://localhost:8501`
-
-Paste your `gsk_...` key in the sidebar — it saves automatically, you never need to enter it again.
+App opens at **http://localhost:8501**
 
 ---
 
-## Windows Users
+## Available Models (all free)
 
-Just double-click `run_app.bat` — it handles everything automatically.
+| Model | Speed | Quality | Best For |
+|-------|-------|---------|----------|
+| `llama-3.3-70b-versatile` | Fast | ★★★★★ | Everything — recommended |
+| `mixtral-8x7b-32768` | Fast | ★★★★☆ | Long context tasks |
+| `llama-3.1-8b-instant` | Fastest | ★★★☆☆ | Quick iterations |
+| `gemma2-9b-it` | Fast | ★★★☆☆ | Alternative option |
+
+Switch models anytime in the sidebar dropdown.
 
 ---
 
-## Auto-Save
+## Feature Map
 
-All data is saved locally in a `saved_data/` folder next to `app.py`. Nothing is sent to any server.
+| Tab | Phase | What It Does |
+|-----|-------|--------------|
+| ◈ DISCOVER | 1, 2, 3 | Find startups · Detect signals · Profile founders |
+| ◈ ANALYZE | 4 | Micro-value proposals per startup |
+| ◈ OUTREACH | 5 | 3 outreach versions + send-time guidance |
+| ◈ STRATEGY | 6 | 12-week compounding pipeline plan |
+| ◈ DIFFERENTIATE | 7, 8 | Competitive edge + ethical guardrails |
+| ◈ TRACKER | — | CRM pipeline tracker |
+| ◈ EXPORT | — | Download everything as CSV/JSON |
+
+---
+
+## Recommended Workflow
+
+1. Paste Groq key in sidebar
+2. **DISCOVER** → set filters → Run Discovery
+3. **ANALYZE** → review quick-win proposals
+4. **OUTREACH** → generate 3 message versions per startup
+5. **TRACKER** → log each send
+6. **STRATEGY** → follow the 12-week plan
+7. **DIFFERENTIATE** → read before writing any outreach
+8. **EXPORT** → download weekly for backup
+
+---
+
+## File Structure
 
 ```
-saved_data/
-  ├── config.json      # your API key
-  ├── startups.json    # discovered startups
-  ├── outreach.json    # generated messages
-  ├── tracking.json    # your outreach tracker
-  ├── strategy.json    # 12-week plan
-  └── diff.json        # competitive analysis
+startup_intel_v2/
+├── app.py              ← Full application (~500 lines)
+├── requirements.txt    ← 3 dependencies only
+└── README.md           ← This file
 ```
 
-Restart the app anytime — your data is always there.
-
-
 ---
 
-## Available Models (all free on Groq)
+## Troubleshooting
 
-| Model | Speed | Quality |
-|-------|-------|---------|
-| `llama-3.3-70b-versatile` | Fast | ★★★★★ Recommended |
-| `mixtral-8x7b-32768` | Fast | ★★★★☆ |
-| `llama-3.1-8b-instant` | Fastest | ★★★☆☆ |
-| `gemma2-9b-it` | Fast | ★★★☆☆ |
+**"Invalid API key"** → Re-copy from console.groq.com (key starts with `gsk_`)
 
----
+**"Rate limit exceeded"** → Switch to `llama-3.1-8b-instant` in sidebar, or wait 1 min
 
-## Who This Is For
+**JSON parse errors** → Try regenerating — LLMs occasionally produce malformed JSON; 
+the app shows the raw output for debugging
 
-- Data Analysts, BI Analysts, Junior Data Scientists
-- Looking for remote-first or remote-friendly roles
-- Targeting early-stage startups (pre-Series A, Seed, Bootstrapped)
-- Want to stand out without mass-applying to job boards
-
----
-
-## Ethical Use
-
-This tool is built for **manual, research-based outreach only.**
-No automated messaging. No scraping. No ToS violations.
-Every message generated is meant to be reviewed, personalized, and sent individually.
-
----
-
-## License
-
-MIT — free to use, modify, and share.
-
----
-
-
-**Follow me on LinkedIn:** [Muhammad Saad Naeem](https://www.linkedin.com/in/saadi-naeem/)
----
-**All Files Link:**[Data](https://drive.google.com/drive/folders/1UkRwjiE2xKkdjhfaqcXRKslgHsMQebHD?usp=sharing)
-
-*Built by a Data Analyst, for Data Analysts.*
+**Blank results** → Check your internet connection; Groq requires outbound HTTPS
